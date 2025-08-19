@@ -1,0 +1,162 @@
+.navbar {
+  position: fixed;
+  width: 100vw;
+  top: 15px;
+  user-select: none;
+}
+
+.image img {
+  margin: 10px;
+  margin-left: 20px;
+  width: 25rem;
+  height: 6.2rem;
+}
+
+.rayita {
+  height: 50px;
+  width: 1px;
+  background-color: white;
+}
+
+.links {
+  display: flex;
+  position: absolute;
+  right: 100px;
+  font-size: x-large;
+}
+
+.links a {
+  color: white;
+  padding: 15px;
+  text-decoration: none;
+}
+
+.username {
+  font-size: 2rem;
+  font-weight: 500;
+  color: #ffffffd9;
+  margin: 1rem;
+  text-shadow: 0 1px 2px #00000050;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  margin-top: 1.3rem;
+}
+
+.logout {
+  margin-left: 1.3rem;
+  background: none;
+  border: 1px solid #92929250;
+  color: #fff;
+  padding: 0.4rem 0.8rem;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 2rem;
+  font-weight: 500;
+  transition: 0.2s, border 0.2s;
+}
+
+.logout:hover {
+  background: #ffffff10;
+  border-color: #ffffff80;
+}
+
+@media (max-width: 700px) {
+  .image img {
+    display: none;
+  }
+
+  .links {
+    flex-wrap: wrap;
+    right: 0;
+  }
+}
+
+.alertBack{
+position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.7);
+  z-index: 999;
+}
+.alert {
+  position: fixed;
+  top: 30%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: rgba(25, 25, 25, 0.95);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  padding: 2rem;
+  z-index: 1000;
+  box-shadow: 0 0 30px rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(8px);
+  color: white;
+  width: 320px;
+  text-align: center;
+}
+
+.alertContent h2 {
+  margin-bottom: 1rem;
+  font-size: 1.5rem;
+  color: #ff4d4f;
+}
+
+.alertContent p {
+  margin-bottom: 1.5rem;
+  font-size: 1rem;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.alertContent button {
+  display: block;
+  width: 100%;
+  padding: 0.6rem;
+  margin-top: 0.5rem;
+  border: none;
+  border-radius: 6px;
+  background: #3f3f3f;
+  color: white;
+  font-weight: 600;
+  transition: background 0.3s;
+  cursor: pointer;
+}
+
+.alertContent button:first-of-type {
+  background-color: #ff4d4f;
+}
+
+.alertContent button:first-of-type:hover {
+  background-color: #d9363e;
+}
+
+.alertContent button:last-of-type:hover {
+  background-color: #4f4f4f;
+}
+
+.alertContent button[disabled] {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.dots {
+  display: inline-block;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: white;
+  box-shadow: 8px 0 white, 16px 0 white;
+  animation: blink 1.4s infinite both;
+}
+
+@keyframes blink {
+  0% {
+    box-shadow: 8px 0 white, 16px 0 white;
+  }
+  33% {
+    box-shadow: 8px 0 white, 16px 0 transparent;
+  }
+  66% {
+    box-shadow: 8px 0 transparent, 16px 0 transparent;
+  }
+  100% {
+    box-shadow: 8px 0 white, 16px 0 white;
+  }
+}
