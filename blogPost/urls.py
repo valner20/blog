@@ -17,14 +17,19 @@ Including another URLconf
 from django.contrib import admin
 from django.urls import path,include
 from rest_framework.routers import DefaultRouter
-from Users.viewSets import UserRegisterViewset,teamsViewset
+from Users.viewSets import UserRegisterViewset,teamsViewset, MyTokenObtainPairView, logoutViewset
 from Post.viewSet import PostViewSet, CommentViewSet, LikesViewSet
+from rest_framework_simplejwt.views import (
+    TokenObtainPairView,
+    TokenRefreshView,   
+)
+
 router = DefaultRouter()
 router.register('register',UserRegisterViewset, basename='register') 
-router.register('registerTeams',teamsViewset, basename='teams') 
 router.register('Post',PostViewSet, basename='Post') 
 router.register('comment',CommentViewSet, basename='comment') 
 router.register('likes',LikesViewSet, basename='likes') 
+router.register("logout", logoutViewset, basename="logout")
 
 
 
@@ -32,4 +37,6 @@ urlpatterns = [
     path('admin/', admin.site.urls),
     path('', include(router.urls)),
     path('api-auth/', include('rest_framework.urls')),
+    path('api/token/', MyTokenObtainPairView.as_view(), name='token_obtain_pair'),
+    path('api/token/refresh/', TokenRefreshView.as_view(), name='token_refresh'),
 ]
